@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Practice Tasks</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  padding:20px;
+}
+
+/* Task 7 hover */
+.hover-text{
+  color:black;
+}
+.hover-text:hover{
+  color:red;
+}
+
+/* Image hidden */
+#myImage{
+  display:none;
+  width:150px;
+  margin-top:10px;
+}
+
+button{
+  margin:5px 0;
+}
+.dark{
+  background:#222;
+  color:white;
+}
+
+button{
+  padding:6px 12px;
+  margin:5px;
+}
+
+input{
+  padding:5px;
+  margin:5px 0;
+}
+
+ul{
+  list-style:none;
+  padding:0;
+}
+
+li{
+  margin:5px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>1. Alert on Button Click</h2>
+<button onclick="showAlert()">Click Me</button>
+
+<hr>
+
+<h2>2. Display Entered Name</h2>
+<input type="text" id="nameInput" placeholder="Enter name">
+<button onclick="displayName()">Submit</button>
+<p id="nameResult"></p>
+
+<hr>
+
+<h2>3. Change Background Color</h2>
+<button onclick="changeBg()">Change Background</button>
+
+<hr>
+
+<h2>4. Show / Hide Paragraph</h2>
+<button onclick="toggleText()">Show / Hide</button>
+<p id="togglePara">This paragraph can be hidden or shown.</p>
+
+<hr>
+
+<h2>5. Counter</h2>
+<button onclick="decrement()">-</button>
+<span id="count">0</span>
+<button onclick="increment()">+</button>
+
+<hr>
+
+<h2>6. Today’s Date</h2>
+<button onclick="showDate()">Show Date</button>
+<p id="date"></p>
+
+<hr>
+
+<h2>7. Hover Text Color Change</h2>
+<p class="hover-text">Hover over this text</p>
+
+<hr>
+
+<h2>8. Show Image on Button Click</h2>
+<button onclick="showImage()">Show Image</button><br>
+<img id="myImage" src="blood bg3.jpg">
+
+<hr>
+
+<h2>9. Login Form Validation</h2>
+<input type="text" id="username" placeholder="Username"><br>
+<input type="password" id="password" placeholder="Password"><br>
+<button onclick="validateLogin()">Login</button>
+<p id="loginMsg"></p>
+
+<hr>
+
+<h2>10. Welcome Message</h2>
+<input type="text" id="welcomeInput" placeholder="Your name">
+<button onclick="welcomeUser()">Show Welcome</button>
+<p id="welcomeMsg"></p>
+
+<h2>11. Dropdown Selected Value</h2>
+<select onchange="showSelected(this.value)">
+  <option value="">Select</option>
+  <option value="HTML">HTML</option>
+  <option value="CSS">CSS</option>
+  <option value="JavaScript">JavaScript</option>
+</select>
+<p id="dropdownResult"></p>
+
+<hr>
+
+<h2>12. Checkbox Status</h2>
+<input type="checkbox" id="checkBox" onchange="checkStatus()"> Accept Terms
+<p id="checkResult"></p>
+
+<hr>
+
+<h2>13. Change Text Content</h2>
+<p id="textPara">Old Text</p>
+<button onclick="changeText()">Change Text</button>
+
+<hr>
+
+<h2>14. Add Row to Table</h2>
+<table id="myTable">
+  <tr>
+    <th>Name</th>
+    <th>Age</th>
+  </tr>
+</table>
+<button onclick="addRow()">Add Row</button>
+
+<hr>
+
+<h2>15. Hide Element After 5 Seconds</h2>
+<div id="hideBox">This will disappear in 5 seconds</div>
+
+<hr>
+
+<h2>16. Textarea Character Count</h2>
+<textarea id="textArea" oninput="countChars()" rows="4" cols="30"></textarea>
+<p>Characters: <span id="charCount">0</span></p>
+
+<hr>
+
+<h2>17. Disable Button After Click</h2>
+<button id="disableBtn" onclick="disableButton()">Click Once</button>
+
+<hr>
+
+<h2>18. Reset Form Fields</h2>
+<form id="myForm">
+  <input type="text" placeholder="Name"><br><br>
+  <input type="email" placeholder="Email"><br><br>
+  <button type="button" onclick="resetForm()">Reset</button>
+</form>
+
+<hr>
+
+<h2>19. Toggle Password Visibility</h2>
+<input type="password" id="passwordField" placeholder="Password">
+<button onclick="togglePassword()">Show / Hide</button>
+
+<hr>
+
+<h2>20. Current Time (Live)</h2>
+<p id="time"></p>
+<h2>21. Image Gallery</h2>
+<div class="gallery">
+  <img src="craiyon_131144_image 1.png" id="img1">
+  <img src="craiyon_130934_image 1.png" id="img2">
+  <img src="craiyon_130714_image 1.png" id="img3">
+</div>
+<button onclick="showImg(1)">Image 1</button>
+<button onclick="showImg(2)">Image 2</button>
+<button onclick="showImg(3)">Image 3</button>
+
+<hr>
+
+<h2>22. Change Font Size</h2>
+<p id="text">Increase or decrease my font size</p>
+<button onclick="changeFont(1)">+</button>
+<button onclick="changeFont(-1)">-</button>
+
+<hr>
+
+<h2>23. Input Length Validation</h2>
+<input type="text" id="lengthInput" onkeyup="checkLength()">
+<p id="error" style="color:red;"></p>
+
+<hr>
+
+<h2>24. Search Filter</h2>
+<input type="text" onkeyup="filterList(this.value)">
+<ul id="list">
+  <li>Apple</li>
+  <li>Banana</li>
+  <li>Orange</li>
+  <li>Grapes</li>
+</ul>
+
+<hr>
+
+<h2>25. Total List Items</h2>
+<p>Total Items: <span id="count"></span></p>
+
+<hr>
+
+<h2>26. Simple Calculator</h2>
+<input type="number" id="num1">
+<input type="number" id="num2">
+<button onclick="calc('+')">+</button>
+<button onclick="calc('-')">-</button>
+<button onclick="calc('*')">*</button>
+<button onclick="calc('/')">/</button>
+<p id="result"></p>
+
+<hr>
+
+<h2>27. Loading Message</h2>
+<button onclick="showLoading()">Load</button>
+<p id="loading"></p>
+
+<hr>
+
+<h2>28. Highlight Selected Item</h2>
+<ul id="selectList">
+  <li onclick="highlight(this)">Item 1</li>
+  <li onclick="highlight(this)">Item 2</li>
+  <li onclick="highlight(this)">Item 3</li>
+</ul>
+
+<hr>
+
+<h2>29. Tab Switcher</h2>
+<div class="tabs">
+  <button onclick="openTab('tab1')">Tab 1</button>
+  <button onclick="openTab('tab2')">Tab 2</button>
+</div>
+<div id="tab1" class="tab-content">This is Tab 1</div>
+<div id="tab2" class="tab-content">This is Tab 2</div>
+
+<hr>
+
+<h2>30. Modal Box</h2>
+<button onclick="openModal()">Open Modal</button>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <p>This is a modal</p>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<h2>31. Prevent Empty Form Submission</h2>
+<form onsubmit="return validateForm()">
+  <input type="text" id="name" placeholder="Name"><br>
+  <input type="email" id="email" placeholder="Email"><br>
+  <button type="submit">Submit</button>
+</form>
+<p id="formError" style="color:red;"></p>
+
+<hr>
+
+<h2>32. Theme Toggle</h2>
+<button onclick="toggleTheme()">Toggle Theme</button>
+
+<hr>
+
+<h2>33. Save Input to localStorage</h2>
+<input type="text" id="storeInput">
+<button onclick="saveData()">Save</button>
+
+<hr>
+
+<h2>34. Display Stored Value on Load</h2>
+<p>Stored Value: <span id="storedValue"></span></p>
+
+<hr>
+
+<h2>35. Simple To-Do List (Add Only)</h2>
+<input type="text" id="todoInput">
+<button onclick="addTodo()">Add</button>
+<ul id="todoList"></ul>
+
+<hr>
+
+<h2>36. Remove Item from List</h2>
+<ul id="removeList">
+  <li>Item 1 <button onclick="removeItem(this)">Remove</button></li>
+  <li>Item 2 <button onclick="removeItem(this)">Remove</button></li>
+</ul>
+
+<hr>
+
+<h2>37. Button Click Counter</h2>
+<button onclick="countClick()">Click Me</button>
+<p>Clicks: <span id="clickCount">0</span></p>
+
+<hr>
+
+<h2>38. Confirm Before Clearing Data</h2>
+<button onclick="clearData()">Clear Stored Data</button>
+
+<hr>
+
+<h2>39. Radio Button Message</h2>
+<input type="radio" name="gender" value="Male" onclick="showRadio(this)"> Male
+<input type="radio" name="gender" value="Female" onclick="showRadio(this)"> Female
+<p id="radioMsg"></p>
+
+<hr>
+
+<h2>40. Simple Progress Indicator</h2>
+<button onclick="progress()">Next Step</button>
+<p id="progressText">Step 1 of 5</p>
+<h2>41. Enable Submit Button After Checkbox Checked</h2>
+<input type="checkbox" id="agree" onchange="enableBtn()"> I Agree <br>
+<button id="submitBtn" disabled>Submit</button>
+
+<hr>
+
+<h2>42. Success Message After Form Submission</h2>
+<form onsubmit="showSuccess(event)">
+  <input type="text" required placeholder="Name">
+  <button type="submit">Submit</button>
+</form>
+<p id="successMsg" class="success"></p>
+
+<hr>
+
+<h2>43. Change Image on Hover</h2>
+<img id="hoverImg" src="girl image 1.png"
+onmouseover="changeImg(true)"
+onmouseout="changeImg(false)">
+
+<hr>
+
+<h2>44. Sidebar Show / Hide</h2>
+<button onclick="toggleSidebar()">Toggle Sidebar</button>
+<div class="sidebar" id="sidebar">
+  <h3>Sidebar Menu</h3>
+  <p>Home</p>
+  <p>About</p>
+</div>
+
+<hr>
+
+<h2>45. Display Browser Width</h2>
+<p>Window Width: <span id="width"></span>px</p>
+
+<hr>
+
+<h2>46. Email Validation</h2>
+<input type="text" id="email">
+<button onclick="validateEmail()">Check</button>
+<p id="emailMsg"></p>
+
+<hr>
+
+<h2>47. Auto Focus Input on Load</h2>
+<input type="text" id="autoFocus" placeholder="Auto focused">
+
+<hr>
+
+<h2>48. Notification Message Box</h2>
+<button onclick="showNotification()">Show Notification</button>
+<div class="notification" id="notify">Action Successful!</div>
+
+<hr>
+
+<h2>49. Highlight Active Menu Item</h2>
+<div class="menu">
+  <a href="#" onclick="setActive(this)">Home</a>
+  <a href="#" onclick="setActive(this)">Products</a>
+  <a href="#" onclick="setActive(this)">Contact</a>
+</div>
+
+<hr>
+
+<h2>50. Small Combined Page</h2>
+<input type="text" id="comboInput" placeholder="Enter text">
+<button onclick="showOutput()">Show</button>
+<p id="comboOutput"></p>
+<script>
+// 1
+function showAlert(){
+  alert("Button clicked!");
+}
+
+// 2
+function displayName(){
+  const name = document.getElementById("nameInput").value;
+  document.getElementById("nameResult").innerText = "Name: " + name;
+}
+
+// 3
+function changeBg(){
+  document.body.style.backgroundColor = "#dff0ff";
+}
+
+// 4
+function toggleText(){
+  const para = document.getElementById("togglePara");
+  para.style.display = para.style.display === "none" ? "block" : "none";
+}
+
+// 5
+let count = 0;
+function increment(){
+  count++;
+  document.getElementById("count").innerText = count;
+}
+function decrement(){
+  count--;
+  document.getElementById("count").innerText = count;
+}
+
+// 6
+function showDate(){
+  document.getElementById("date").innerText = new Date().toDateString();
+}
+
+// 8
+function showImage(){
+  document.getElementById("myImage").style.display = "block";
+}
+
+// 9
+function validateLogin(){
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+
+  if(user === "" || pass === ""){
+    document.getElementById("loginMsg").innerText = "Fields cannot be empty";
+    document.getElementById("loginMsg").style.color = "red";
+  } else {
+    document.getElementById("loginMsg").innerText = "Login successful";
+    document.getElementById("loginMsg").style.color = "green";
+  }
+}
+
+// 10
+function welcomeUser(){
+  const name = document.getElementById("welcomeInput").value;
+  document.getElementById("welcomeMsg").innerText = "Welcome, " + name + "!";
+}
+// 11
+function showSelected(value){
+  document.getElementById("dropdownResult").innerText = "Selected: " + value;
+}
+
+// 12
+function checkStatus(){
+  const checkbox = document.getElementById("checkBox");
+  document.getElementById("checkResult").innerText =
+    checkbox.checked ? "Checked" : "Not Checked";
+}
+
+// 13
+function changeText(){
+  document.getElementById("textPara").innerText = "Text Changed Successfully!";
+}
+
+// 14
+function addRow(){
+  const table = document.getElementById("myTable");
+  const row = table.insertRow();
+  row.insertCell(0).innerText = "John";
+  row.insertCell(1).innerText = "25";
+}
+
+// 15
+setTimeout(() => {
+  document.getElementById("hideBox").style.display = "none";
+}, 5000);
+
+// 16
+function countChars(){
+  const text = document.getElementById("textArea").value;
+  document.getElementById("charCount").innerText = text.length;
+}
+
+// 17
+function disableButton(){
+  const btn = document.getElementById("disableBtn");
+  btn.disabled = true;
+  btn.innerText = "Disabled";
+}
+
+// 18
+function resetForm(){
+  document.getElementById("myForm").reset();
+}
+
+// 19
+function togglePassword(){
+  const pass = document.getElementById("passwordField");
+  pass.type = pass.type === "password" ? "text" : "password";
+}
+
+// 20
+function updateTime(){
+  const now = new Date();
+  document.getElementById("time").innerText = now.toLocaleTimeString();
+}
+setInterval(updateTime, 1000);
+updateTime();
+// 21
+function showImg(n){
+  document.querySelectorAll(".gallery img").forEach(img => img.style.display="none");
+  document.getElementById("img"+n).style.display="block";
+}
+
+// 22
+let size = 16;
+function changeFont(val){
+  size += val;
+  document.getElementById("text").style.fontSize = size + "px";
+}
+
+// 23
+function checkLength(){
+  const val = document.getElementById("lengthInput").value;
+  document.getElementById("error").innerText =
+    val.length < 5 ? "Minimum 5 characters required" : "";
+}
+
+// 24
+function filterList(value){
+  const items = document.querySelectorAll("#list li");
+  items.forEach(item=>{
+    item.style.display = item.innerText.toLowerCase().includes(value.toLowerCase())
+      ? "block" : "none";
+  });
+}
+
+// 25
+document.getElementById("count").innerText =
+  document.querySelectorAll("#list li").length;
+
+// 26
+function calc(op){
+  const a = Number(num1.value);
+  const b = Number(num2.value);
+  let res = 0;
+  if(op==='+') res=a+b;
+  if(op==='-') res=a-b;
+  if(op==='*') res=a*b;
+  if(op==='/') res=b!==0 ? a/b : "Error";
+  document.getElementById("result").innerText = "Result: " + res;
+}
+
+// 27
+function showLoading(){
+  document.getElementById("loading").innerText = "Loading...";
+  setTimeout(()=>{ document.getElementById("loading").innerText = "Done!"; },2000);
+}
+
+// 28
+function highlight(el){
+  document.querySelectorAll("#selectList li").forEach(li=>li.classList.remove("active"));
+  el.classList.add("active");
+}
+
+// 29
+function openTab(id){
+  document.querySelectorAll(".tab-content").forEach(tab=>tab.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+
+// 30
+function openModal(){
+  document.getElementById("modal").style.display="block";
+}
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+// 31
+function validateForm(){
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+
+  if(name === "" || email === ""){
+    document.getElementById("formError").innerText =
+      "All fields are required";
+    return false;
+  }
+  alert("Form Submitted Successfully!");
+  return true;
+}
+
+// 32
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+}
+
+// 33
+function saveData(){
+  const val = document.getElementById("storeInput").value;
+  localStorage.setItem("myData", val);
+  alert("Saved!");
+}
+
+// 34
+document.getElementById("storedValue").innerText =
+  localStorage.getItem("myData") || "No Data";
+
+// 35
+function addTodo(){
+  const val = document.getElementById("todoInput").value;
+  if(val === "") return;
+  const li = document.createElement("li");
+  li.innerText = val;
+  document.getElementById("todoList").appendChild(li);
+  document.getElementById("todoInput").value = "";
+}
+
+// 36
+function removeItem(btn){
+  btn.parentElement.remove();
+}
+
+// 37
+let clicks = 0;
+function countClick(){
+  clicks++;
+  document.getElementById("clickCount").innerText = clicks;
+}
+
+// 38
+function clearData(){
+  if(confirm("Are you sure you want to clear data?")){
+    localStorage.clear();
+    alert("Data Cleared");
+    location.reload();
+  }
+}
+
+// 39
+function showRadio(el){
+  document.getElementById("radioMsg").innerText =
+    "You selected: " + el.value;
+}
+
+// 40
+let step = 1;
+function progress(){
+  if(step < 5){
+    step++;
+    document.getElementById("progressText").innerText =
+      "Step " + step + " of 5";
+  }
+}
+// 41
+function enableBtn(){
+  document.getElementById("submitBtn").disabled =
+    !document.getElementById("agree").checked;
+}
+
+// 42
+function showSuccess(e){
+  e.preventDefault();
+  document.getElementById("successMsg").innerText =
+    "Form submitted successfully!";
+}
+
+// 43
+function changeImg(hover){
+  document.getElementById("hoverImg").src =
+    hover ? "craiyon_130714_image 1.png"
+          : "craiyon_130934_image 1.png";
+}
+
+// 44
+function toggleSidebar(){
+  document.getElementById("sidebar").classList.toggle("show");
+}
+
+// 45
+function showWidth(){
+  document.getElementById("width").innerText = window.innerWidth;
+}
+window.onload = function(){
+  showWidth();
+  document.getElementById("autoFocus").focus(); // 47
+}
+window.onresize = showWidth;
+
+// 46
+function validateEmail(){
+  const email = document.getElementById("email").value;
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  document.getElementById("emailMsg").innerText =
+    regex.test(email) ? "Valid Email" : "Invalid Email";
+}
+
+// 48
+function showNotification(){
+  const box = document.getElementById("notify");
+  box.style.display = "block";
+  setTimeout(()=> box.style.display="none", 3000);
+}
+
+// 49
+function setActive(el){
+  document.querySelectorAll(".menu a").forEach(a=>a.classList.remove("active"));
+  el.classList.add("active");
+}
+
+// 50
+function showOutput(){
+  document.getElementById("comboOutput").innerText =
+    document.getElementById("comboInput").value;
+}
+</script>
+
+</body>
+</html>
